@@ -1,0 +1,804 @@
+{
+  "info": {
+    "_postman_id": "b961f20b-25ad-49d0-98c5-ec6a377f10c1",
+    "name": "eduplus",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52778165",
+    "_collection_link": "https://go.postman.co/collection/52778165-b961f20b-25ad-49d0-98c5-ec6a377f10c1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Inscription/Connexion",
+      "item": [
+        {
+          "name": "inscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nom\": \"Diouf\",\r\n    \"prenom\": \"Moussa\",\r\n    \"email\": \"dioufmoussa20030918@gmail.com\",\r\n    \"password\": \"moussadiouf\",\r\n    \"roles\": [\"ADMiN\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "connexion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": []
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \r\n    \"email\": \"dioufmoussa20030918@gmail.com\",\r\n    \"password\": \"MoussaHazard10\"\r\n   \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "liste users",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\",",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/auth/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "auth",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Etudiant",
+      "item": [
+        {
+          "name": "Inscription Étudiant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\",",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"prenom\": \"Alassane\",\r\n  \"nom\": \"Gaye\",\r\n  \"email\": \"alassane@eduplus.sn\",\r\n  \"password\": \"passEtudiant123\",\r\n  \"matricule\": \"ETU-2026-001\",\r\n  \"telephone\": \"+221771234567\",\r\n  \"classeId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/etudiants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "etudiants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "liste etudiant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/etudiants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "etudiants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "modifier etudiant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzg1MTI3LCJleHAiOjE3ODE0NzE1Mjd9.0nCzMkOYiXfaaUEje9bP7WtsznWACY01JGGhamx4i8c",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prenom\": \"Alassane\",\n  \"nom\": \"Gaye\",\n  \"email\": \"alassane.gaye@eduplus.sn\",\n  \"matricule\": \"ETU-2026-001\",\n  \"telephone\": \"+221709998877\", \n  \"classeId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/etudiants/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "etudiants",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "supprimer etudiant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/etudiants/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "etudiants",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Classe",
+      "item": [
+        {
+          "name": "ajouter classe",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkaW91Zm1vdXNzYTIwMDMwOTE4QGdtYWlsLmNvbSIsImlhdCI6MTc4MTM3OTA3MywiZXhwIjoxNzgxNDY1NDczfQ.O20uQXKBw9odZUCOHJ9SyzrdIrYEY6ZOcgwurOzpkAQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nom\": \"L3-Réseaux\",\r\n  \"filiere\": \"Informatique\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/classes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "voir class",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkaW91Zm1vdXNzYTIwMDMwOTE4QGdtYWlsLmNvbSIsImlhdCI6MTc4MTM3OTA3MywiZXhwIjoxNzgxNDY1NDczfQ.O20uQXKBw9odZUCOHJ9SyzrdIrYEY6ZOcgwurOzpkAQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/classes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier classe",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nomClasse\": \"Master 2 Génie Logiciel\",\r\n  \"capacite\": 25\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/classes/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "classes",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer classe",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/classes/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "classes",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Enseignant",
+      "item": [
+        {
+          "name": "creer enseignant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"prenom\": \"Dr. Amadou\",\r\n  \"nom\": \"Diallo\",\r\n  \"email\": \"amadou.diallo@eduplus.sn\",\r\n  \"password\": \"passEnseignant123\",\r\n  \"telephone\": \"+221775554433\",\r\n  \"specialite\": \"Sécurité Réseau\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/enseignants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "enseignants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "modifier enseignant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"prenom\": \"Moustapha\",\r\n  \"nom\": \"Cissé\",\r\n  \"email\": \"moustapha.cisse@eduplus.sn\",\r\n  \"password\": \"\", \r\n  \"telephone\": \"+221709998877\", \r\n  \"specialite\": \"Intelligence Artificielle & Big Data\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/enseignants/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "enseignants",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "liste enseignant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/enseignants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "enseignants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "supprimer enseignant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzgwNTM3LCJleHAiOjE3ODE0NjY5Mzd9.gS7nFAHFtyqJeyoI37FTKweQ_mJxofyRuT0d6IB6E78\"",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/enseignants/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "enseignants",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Note",
+      "item": [
+        {
+          "name": "attribuer note",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzg1MTI3LCJleHAiOjE3ODE0NzE1Mjd9.0nCzMkOYiXfaaUEje9bP7WtsznWACY01JGGhamx4i8c",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"valeur\": 16.5,\r\n  \"coefficient\": 2.0,\r\n  \"matiere\": \"Java\",\r\n  \"typeEvaluation\": \"Devoir\",\r\n  \"etudiantId\": 1,\r\n  \"enseignantId\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/notes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Voir Note",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/notes/etudiant/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "notes",
+                "etudiant",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier note",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"valeur\": 17.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/notes/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "notes",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer note",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/notes/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "notes",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Filiere",
+      "item": [
+        {
+          "name": "cree filliere",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzg1MTI3LCJleHAiOjE3ODE0NzE1Mjd9.0nCzMkOYiXfaaUEje9bP7WtsznWACY01JGGhamx4i8c",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nom\": \"Génie Logiciel\",\r\n  \"description\": \"Spécialité orientée développement d'applications et architectures logicielles.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/filieres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "filieres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Liste filliere",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/filieres",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "filieres"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier filliere",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer filliere",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/filieres/{id}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "filieres",
+                "{id}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bulletin",
+      "item": [
+        {
+          "name": "Liste bulletins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/bulletins",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "bulletins"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Générer le Bulletin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbi5lZHVwbHVzQGV4YW1wbGUuY29tIiwiaWF0IjoxNzgxMzg1MTI3LCJleHAiOjE3ODE0NzE1Mjd9.0nCzMkOYiXfaaUEje9bP7WtsznWACY01JGGhamx4i8c",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/bulletins/etudiant/1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "bulletins",
+            "etudiant",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
